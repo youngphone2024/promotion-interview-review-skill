@@ -1,43 +1,78 @@
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/youngphone2024/promotion-interview-review-skill)](https://github.com/youngphone2024/promotion-interview-review-skill/releases)
+
 # Promotion Interview Review Skill
 
-An open-source skill for turning Chinese promotion interview transcripts into structured review outputs.
+一个面向中文晋升场景的开源 skill，用来把晋升面试记录、晋升述职答辩纪要、评委讨论记录，转换成结构化输出。
 
-It is designed for cases such as:
+适用关键词：
+`晋升面试`、`晋升述职`、`晋升答辩`、`晋升复盘`、`评委反馈`、`正式反馈文案`、`候选人复盘问题`、`panel feedback`、`promotion interview`
 
-- 晋升面试
-- 晋升述职
-- 晋升答辩
-- 晋升复盘
-- 评委反馈整理
+兼容平台：
+
+- `OpenClaw`
+- `Claude Code`
+- `Codex / OpenAI`
+
+## 这个 skill 解决什么问题
+
+很多晋升场景里，原始材料通常很散：
+
+- 候选人述职内容
+- 评委提问与追问
+- 评委内部讨论
+- 最终统一反馈
+
+真正难的不是“写漂亮反馈”，而是减少信息偏差，尤其是避免把：
+
+- `最终统一反馈中明确说出的内容`
+- `评委内部讨论中反复提到的判断`
+- `基于全场原文做出的综合归纳`
+
+混成同一种口径。
+
+这个项目的重点不是华丽措辞，而是：
+
+- 只基于原文
+- 降低核心信息偏差风险
+- 明确区分内部判断与对外反馈
+- 产出可直接复用的评委评价、综合反馈、复盘问题和正式反馈文案
+
+## 主要输出
+
+根据原文材料和你的指令，这个 skill 可以产出：
+
+- `评委逐个评价`
+- `评委综合反馈提炼`
+- `内部讨论与最终统一反馈差异`
+- `正式反馈文档版`
+- `候选人建议重点复盘的问题`
+
+## 核心特点
+
+- `来源分层`
+  明确区分 `最终统一反馈`、`内部讨论`、`综合归纳`
+- `稳健表达`
+  避免“最强”“最有价值”这类绝对化表述，优先使用更克制的比较方式
+- `复盘题贴源`
+  候选人复盘问题尽量贴近原始追问来源，不做过度延展
+- `评委评价可落版`
+  支持逐个评委的维度化评价与横向对比
+- `多平台可用`
+  已整理成 `OpenClaw`、`Claude Code`、`Codex` 三个版本
+
+## 适用场景
+
+- 晋升面试完整记录分析
+- 晋升答辩后评委反馈整理
+- 评委内部讨论与最终反馈差异归纳
 - 候选人复盘问题提炼
-- 内部讨论与最终统一反馈差异分析
+- 组织内部沉淀晋升反馈模板
 
-This repository includes two distributions:
+## 不适用场景
 
-- `openclaw/`: an OpenClaw skill package
-- `claude-code/`: a Claude Code skill package
-- `codex/`: a Codex / OpenAI skill package
-
-## What It Produces
-
-Depending on the prompt and source material, the skill can generate:
-
-- evaluator-by-evaluator review
-- synthesized final panel feedback
-- internal-vs-external delta note
-- candidate reflection questions
-- formal feedback draft
-
-## Core Design Principles
-
-- Only work from the supplied transcript or notes
-- Do not invent off-record context
-- Distinguish clearly between:
-  - `最终统一反馈中明确说出的内容`
-  - `评委内部讨论中出现或反复提到`
-  - `基于全场原文的综合归纳`
-- Avoid absolute comparative wording unless the transcript itself justifies it
-- Keep candidate reflection questions close to the original evaluator prompt thread
+- 普通招聘面试，除非你明确要复用这套晋升评审框架
+- 没有原始材料却希望“脑补”候选人背景和结论的场景
 
 ## Repository Structure
 
@@ -56,29 +91,28 @@ promotion-interview-review-skill/
 └── README.md
 ```
 
-## Install
+## Quick Start
 
 ### OpenClaw
 
-Copy:
+复制：
 
 ```text
 openclaw/promotion-interview-review
 ```
 
-into either:
+到：
 
-- your workspace under `skills/`
-- or your shared directory `~/.openclaw/skills/`
+- 工作区的 `skills/`
+- 或 `~/.openclaw/skills/`
+- 或 `~/.openclaw/workspace/skills/`
 
-OpenClaw also documents workspace skills under `~/.openclaw/workspace/skills/`.
+更新后可以：
 
-After adding or updating the skill:
+- 让 agent refresh skills
+- 或重启 OpenClaw gateway
 
-- ask the agent to refresh skills, or
-- restart the OpenClaw gateway
-
-Useful checks:
+常用检查命令：
 
 ```text
 openclaw skills list
@@ -88,24 +122,18 @@ openclaw skills check
 
 ### Claude Code
 
-Copy:
+复制：
 
 ```text
 claude-code/.claude/skills/promotion-interview-review
 ```
 
-into either:
+到：
 
-- your project root under `.claude/skills/`
-- or your personal directory `~/.claude/skills/`
+- 项目根目录 `.claude/skills/`
+- 或个人目录 `~/.claude/skills/`
 
-Invoke with:
-
-```text
-/promotion-interview-review
-```
-
-Example:
+调用方式：
 
 ```text
 /promotion-interview-review 请分析这份晋升面试记录，输出评委评价、综合反馈、正式反馈文案和候选人复盘问题。
@@ -113,39 +141,49 @@ Example:
 
 ### Codex / OpenAI
 
-Copy:
+复制：
 
 ```text
 codex/promotion-interview-review
 ```
 
-into your Codex skills directory.
+到你的 Codex skills 目录。
 
-Invoke with:
-
-```text
-$promotion-interview-review
-```
-
-Example:
+调用方式：
 
 ```text
 用 $promotion-interview-review 分析这份晋升面试记录，输出评委评价、综合反馈、正式反馈文案和候选人复盘问题。
 ```
 
-## Example Files
+## Example
 
-The `examples/` folder contains a fully fictional transcript and a sample output. It is meant to show:
+`examples/` 目录里放了两份完全虚构的示例：
 
-- how source separation works
-- how evaluator comparison is written conservatively
-- how reflection questions stay close to the original panel prompts
+- [example-transcript.md](./examples/example-transcript.md)
+- [example-output.md](./examples/example-output.md)
 
-## Privacy and Scope
+它们主要展示三件事：
 
-- This repository intentionally excludes any real interview transcript or generated output from actual candidates.
-- The example content is fictional.
-- The skill is designed for promotion-review scenarios, not generic hiring interviews unless you intentionally reuse the framework.
+- 如何区分最终反馈、内部讨论和综合归纳
+- 如何更稳地写评委横向对比
+- 如何让候选人复盘问题尽量贴近原始提问来源
+
+## Why This May Be Useful
+
+Compared with generic prompting, this repository emphasizes:
+
+- source discipline over fluent but risky summarization
+- evaluator review as a first-class output
+- conservative comparative wording
+- transcript-grounded reflection questions
+
+If you work on promotion committees, people review, panel feedback workflows, or internal talent assessment, this can save repeated prompt tuning.
+
+## Privacy
+
+- 仓库不包含任何真实候选人的晋升材料
+- 示例内容均为虚构
+- 项目设计目标是“减少偏差”，不是“替代评审判断”
 
 ## License
 
