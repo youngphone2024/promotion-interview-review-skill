@@ -1,0 +1,4 @@
+interface:
+  display_name: "晋升面试分析"
+  short_description: "分析晋升面试记录，输出评委评价、综合反馈与复盘问题"
+  default_prompt: "Use $promotion-interview-review to analyze this promotion interview record and generate panel feedback, evaluator reviews, and candidate reflection questions."
